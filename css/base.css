@@ -16,6 +16,7 @@
   --paper: #fff;
   --mute: #666;
   --line: #000;
+  --page: 1080px; /* content width; the header matches it. Each page can narrow it. */
   --font: "Community Sans", Arial, "Helvetica Neue", Helvetica, sans-serif;
   color-scheme: light;
 }
@@ -54,7 +55,7 @@ a { color: inherit; text-underline-offset: .2em; }
 /* header: name on the left, pages on the right */
 .masthead {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  max-width: 1080px; margin: 0 auto;
+  max-width: var(--page); margin: 0 auto;
   padding: max(16px, env(safe-area-inset-top)) 20px 16px;
 }
 .brand { text-decoration: none; }
