@@ -34,7 +34,7 @@ function render() {
   status(!state.drawings.length ? `No drawings yet.${demo ? " (Demo mode: only drawings from this browser.)" : ""}`
     : !shown.length ? `Nothing matches “${state.query.trim()}”.`
     : "")
-  $("stats").textContent = `So far: ${plural(state.drawings.length, "drawing")}.`
+  $("stats").textContent = plural(state.drawings.length, "drawing")
   $("stats").hidden = !state.drawings.length
   $("out").replaceChildren(...shown.map(tile))
 }
