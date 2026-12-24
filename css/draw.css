@@ -8,10 +8,9 @@
 .paper.done canvas { cursor: default; }
 .stamp:not(:empty) { position: absolute; top: 8px; left: 10px; font-size: 14px; color: var(--mute); }
 
-.tools { display: flex; gap: 8px; margin-top: 10px; }
+.tools { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .tools #skip { margin-left: auto; }
 
-.sign { margin-top: 18px; }
 
 .note { margin-top: 10px; min-height: 1.5em; font-size: 15px; color: var(--mute); }
 .note.bad { color: var(--ink); }

@@ -30,7 +30,7 @@ function setWord(word) {
   pad.clear()
   $("word").textContent = word
   $("paper").classList.remove("done")
-  $("tools").hidden = $("sign").hidden = false
+  $("tools").hidden = false
   $("after").hidden = true
   $("stamp").textContent = ""
   $("skip").disabled = false
@@ -44,7 +44,7 @@ $("skip").addEventListener("click", nextWord)
 $("again").addEventListener("click", () => { nextWord(); $("word").focus() })
 
 /* ---------- sending ---------- */
-$("sign").addEventListener("submit", async e => {
+$("tools").addEventListener("submit", async e => {
   e.preventDefault()
   const s = encode(pad.strokes)
   const why = problem(s)
@@ -60,7 +60,7 @@ $("sign").addEventListener("submit", async e => {
     return note(`Couldn't save it: ${err.message}. Try again?`, true)
   }
   $("paper").classList.add("done")
-  $("tools").hidden = $("sign").hidden = true
+  $("tools").hidden = true
   $("after").hidden = false
   $("stamp").textContent = "Saved"
   note(demo ? "Saved in this browser (demo mode)." : "Thank you! It's in the gallery now.")
