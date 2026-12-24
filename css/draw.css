@@ -1,9 +1,14 @@
-/* The draw page: the word above a plain square sheet. */
+/* The draw page: the word above a square, pen-outlined sheet. */
 .studio { max-width: var(--page); margin: 0 auto; padding: 24px 20px 40px; }
 
 #word { font-size: clamp(44px, 10vw, 64px); margin-top: 2px; overflow-wrap: anywhere; outline: none; }
 
-.paper { position: relative; width: 100%; aspect-ratio: 1; margin-top: 18px; border: 1px solid var(--ink); }
+/* the sheet's outline is pen-drawn like the buttons (see base.css), with longer, lazier wobbles */
+.paper {
+  position: relative; width: 100%; aspect-ratio: 1; margin-top: 18px;
+  border: 1px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4.2C52 2.2 96 4.8 148 3.4S236 2.4 288 4.1 382 4.9 430 3 512 2.4 550 3.6C556 3.8 556.4 7 556.6 13 557.8 62 555.4 108 556.8 160S558 252 556 304 557.6 398 556.9 446 555.6 516 556.8 547C556.8 554 554 556.6 547 556.4 498 555 452 557.6 400 556.6S310 555.2 258 557 164 557.4 112 555.8 44 557.4 12 556.5C5.5 556.2 3.6 553 3.4 546 2.2 498 4.8 450 3.6 398S2.4 308 4.2 256 4.6 160 2.8 110 3.8 44 2.8 11C2.7 5 6 2.4 15 1.4'/%3E%3C/svg%3E") 16 / 16px stretch;
+}
 .paper canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; outline: none; }
 .paper.done canvas { cursor: default; }
 .stamp:not(:empty) { position: absolute; top: 8px; left: 10px; font-size: 14px; color: var(--mute); }
