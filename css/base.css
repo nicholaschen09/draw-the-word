@@ -1,4 +1,4 @@
-/* Plain black and white. Community Sans, thin square borders, simple buttons.
+/* Plain black and white. Community Sans, thin borders, pen-drawn buttons.
    Shared by every page. */
 
 /* Community Sans (github.com/clementrog/community-sans): a font drawn by everyone.
@@ -17,6 +17,11 @@
   --mute: #666;
   --line: #000;
   --page: 600px; /* content width of every page; the header matches it */
+  /* pen-drawn button outlines: the corners stay put and the sides stretch to fit */
+  --pen-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.6C30 2 48 4 66 3S98 1.8 113 3C117.5 3.4 117.3 7 117.6 12 118 20 118.2 26 117.4 32 117 36.5 114 37.3 110 37.2 88 36.6 74 38.2 56 37.4S24 38.3 9 37.3C4 37 3 34 2.7 29 2.3 21 3.3 14 2.5 8 2.3 4 5 2 11 1.2'/%3E%3C/svg%3E");
+  --pen-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40' fill='%23000' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3C30 1.5 48 3.6 66 2.5S98 1.5 114 2.6C118 3 117.5 7 117.8 12 118.3 20 118.3 26 117.6 32 117 37 114 37.8 110 37.6 88 37 74 38.6 56 37.8S24 38.7 9 37.7C4 37.4 2.6 34 2.3 29 1.9 21 3 14 2 8 1.8 4 3 3.2 6 3Z'/%3E%3C/svg%3E");
+  --pen-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5C15 2 25 4 34 2.6 37.5 2.6 37.2 6 37.5 11 38 19 36.7 26 37.6 33 37.5 37 35 37.4 31 37.3 22 36.6 16 38.3 8 37.4 3.6 37 2.9 34 2.6 29 2 21 3.5 14 2.5 8 2.3 4 5 2 11 1.2'/%3E%3C/svg%3E");
+  --pen-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3.2C24 1.8 40 4.3 62 2.9S98 2.2 118 3.5'/%3E%3C/svg%3E");
   --font: "Community Sans", Arial, "Helvetica Neue", Helvetica, sans-serif;
   color-scheme: light;
 }
@@ -30,19 +35,19 @@ a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 .small { font-size: 14px; color: var(--mute); }
 
-/* buttons: a thin box; .solid is the main action; .link is just text */
+/* buttons: a pen-drawn box; .solid is the main action, inked in; .link is just underlined text */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 40px; padding: 0 14px;
-  border: 1px solid var(--ink); border-radius: 0;
-  background: var(--paper); color: var(--ink);
+  border: 1px solid transparent; border-image: var(--pen-box) 12 / 12px stretch;
+  background: none; color: var(--ink);
   font: 15px/1 var(--font); text-decoration: none; white-space: nowrap;
   cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.btn.solid { background: var(--ink); color: var(--paper); }
-.btn.link { border-color: transparent; padding: 0 4px; text-decoration: underline; }
+.btn.solid { border-image: var(--pen-solid) 12 fill / 12px stretch; color: var(--paper); }
+.btn.link { border-image: none; padding: 0 4px; background: var(--pen-line) center calc(50% + 11px) / 100% 6px no-repeat; }
 .btn:disabled { opacity: .3; cursor: default; }
-.btn.icon { width: 40px; padding: 0; }
+.btn.icon { width: 40px; padding: 0; border-image-source: var(--pen-icon); }
 .btn.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) {
   .btn:hover:enabled, a.btn:hover { opacity: .65; }
