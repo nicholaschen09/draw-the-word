@@ -1,0 +1,103 @@
+/* Plain black and white. Community Sans, thin square borders, simple buttons.
+   Shared by every page. */
+
+/* Community Sans (github.com/clementrog/community-sans): a font drawn by everyone.
+   Version 1.0 ships on 1 January 2027 under the SIL Open Font License. Until then this
+   loads the live version from communitysans.com, re-averaged from new drawings every day.
+   Once 1.0 is out you can host it yourself: put the file in fonts/ and point src there. */
+@font-face {
+  font-family: "Community Sans";
+  src: url("https://communitysans.com/font/community-sans.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --mute: #666;
+  --line: #000;
+  --font: "Community Sans", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 17px/1.5 var(--font); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; font-weight: 400; }
+h1, h2 { line-height: 1.1; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.small { font-size: 14px; color: var(--mute); }
+
+/* buttons: a thin box; .solid is the main action; .link is just text */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--ink); border-radius: 0;
+  background: var(--paper); color: var(--ink);
+  font: 15px/1 var(--font); text-decoration: none; white-space: nowrap;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.link { border-color: transparent; padding: 0 4px; text-decoration: underline; }
+.btn:disabled { opacity: .3; cursor: default; }
+.btn.icon { width: 40px; padding: 0; }
+.btn.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .btn:hover:enabled, a.btn:hover { opacity: .65; }
+}
+
+/* "Loading…" appears only if loading takes a moment */
+.loading { visibility: hidden; animation: show-late 0s .25s forwards; }
+@keyframes show-late { to { visibility: visible; } }
+
+/* header: name on the left, pages on the right */
+.masthead {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1080px; margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px 16px;
+}
+.brand { text-decoration: none; }
+.masthead nav { display: flex; gap: 18px; }
+.masthead nav a, .masthead nav button {
+  padding: 0; border: 0; background: none; color: var(--ink);
+  font: inherit; text-decoration: none; cursor: pointer;
+}
+.masthead nav [aria-current="page"] { text-decoration: underline; }
+@media (hover: hover) { .masthead nav :hover { text-decoration: underline; } }
+
+/* tiles: a drawing with a caption under it */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
+.tile {
+  display: block; padding: 0; border: 0; background: none; color: var(--ink);
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+}
+.tile svg { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--ink); padding: 8px; }
+.tile .caption { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 14px; }
+.tile b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile span { color: var(--mute); white-space: nowrap; }
+.tile span:empty { display: none; }
+@media (hover: hover) { .tile:hover svg { opacity: .6; } }
+.tile.fresh b { text-decoration: underline; }
+
+/* about box */
+dialog#info {
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100svh - 24px);
+  margin: auto; padding: 28px;
+  border: 1px solid var(--ink); border-radius: 0;
+  background: var(--paper); color: var(--ink);
+}
+#info::backdrop { background: rgba(255, 255, 255, .85); }
+#info form { position: absolute; top: 8px; right: 8px; }
+#info .close { width: 36px; min-height: 36px; padding: 0; border: 0; }
+#info h1 { font-size: 30px; }
+#info p { margin-top: 12px; }
+#info ol { margin: 12px 0 0; padding-left: 1.3em; }
+#info .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+#info details { margin-top: 16px; font-size: 15px; }
+#info details + details { margin-top: 6px; }
+#info summary { cursor: pointer; }
+#info details p { margin-top: 4px; color: var(--mute); }
+#info .small { margin-top: 20px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 0s !important; } }

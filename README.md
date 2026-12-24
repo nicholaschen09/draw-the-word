@@ -1,0 +1,58 @@
+# draw the word
+
+Everyone gets a word (pencil, sad, monday…) and draws it. Every drawing goes into one
+shared gallery, so you can see how many different people picture the same thing.
+Inspired by [a show of hands](https://hillaryyang.github.io/ashowofhands/).
+
+## Run it locally
+
+You need Node 20+, Python 3 and the Neon CLI (`npm i -g neon`, then `neon login`).
+
+```sh
+npm install
+npm run migrate   # once: creates the drawings table
+npm start         # API on :8787 (neon dev) + site on :8080
+```
+
+Open http://localhost:8080. On localhost the site talks to the local API automatically.
+
+## Layout
+
+```
+index.html, gallery.html   the two pages
+css/base.css               shared look: type, links, nav, tiles, about box
+css/draw.css, gallery.css  one file per page
+
+js/words.js     the word list + cleanup helpers        (shared with the API)
+js/strokes.js   drawing format + validation rules      (shared with the API)
+js/config.js    which API to talk to
+js/api.js       load/poll/save drawings (demo mode: localStorage)
+js/ink.js       canvas painting, replay, SVG thumbnails, the sketchpad
+js/pick.js      chooses the least-drawn word next
+js/ui.js        shared bits: tiles, dates, arrows, about box
+js/draw.js      the draw page
+js/gallery.js   the gallery page
+js/viewer.js    the full-screen drawing viewer
+
+api/index.ts    Neon Function (Hono): GET/POST /drawings
+api/validate.ts checks untrusted input
+api/db.ts       the SQL
+api/schema.sql  the table
+neon.ts         Neon config (declares the function)
+```
+
+## Put it online
+
+1. `npm run deploy`, then `neon functions get drawings` and copy `invocation_url`.
+2. Paste it into `DEPLOYED_URL` in `js/config.js`.
+3. Host the static files anywhere (GitHub Pages works as is: `.nojekyll` is included).
+4. Optional: set `ALLOWED_ORIGINS=https://you.github.io` in `.env.local` and deploy again,
+   so only your site can call the API from a browser.
+
+## Moderation
+
+The API is public and anonymous (like a guestbook). It only accepts words on the list,
+caps size, and strips names, but anyone can post. To take a drawing down, in the Neon
+SQL editor: `update drawings set hidden = true where id = 123;` (the id is in the
+drawing's gallery link, `gallery.html?d=123`). If spam becomes a problem, put a
+rate limit in front of the API (see Neon's production-hardening docs).

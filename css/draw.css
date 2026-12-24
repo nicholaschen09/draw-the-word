@@ -1,0 +1,26 @@
+/* The draw page: the word above a plain square sheet. */
+.studio { max-width: 600px; margin: 0 auto; padding: 24px 20px 40px; }
+.studio.starting #stage { display: none; }
+.studio:not(.starting) #loading { display: none; }
+#loading { padding: 30vh 0; text-align: center; }
+
+#word { font-size: clamp(44px, 10vw, 64px); margin-top: 2px; overflow-wrap: anywhere; outline: none; }
+
+.paper { position: relative; width: 100%; aspect-ratio: 1; margin-top: 18px; border: 1px solid var(--ink); }
+.paper canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; outline: none; }
+.paper.done canvas { cursor: default; }
+.stamp:not(:empty) { position: absolute; top: 8px; left: 10px; font-size: 14px; color: var(--mute); }
+
+.tools { display: flex; gap: 8px; margin-top: 10px; }
+.tools #skip { margin-left: auto; }
+
+.sign { margin-top: 18px; }
+
+.note { margin-top: 10px; min-height: 1.5em; font-size: 15px; color: var(--mute); }
+.note.bad { color: var(--ink); }
+.after { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* after sending: everyone's drawings of the same word */
+.others { max-width: 1080px; margin: 0 auto; padding: 20px 20px 80px; }
+.others header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.others h2 { font-size: 26px; }
