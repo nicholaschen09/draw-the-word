@@ -1,23 +1,13 @@
 /* The gallery page and its viewer. */
 .gallery { max-width: 1080px; margin: 0 auto; padding: 24px 20px 80px; }
-.gallery-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.gallery-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; }
 .gallery-head h1 { font-size: 40px; }
-
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
-.views { display: flex; gap: 6px; flex-wrap: wrap; }
-.views button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 .search { display: flex; align-items: center; gap: 8px; width: min(300px, 100%); border: 1px solid var(--ink); padding: 0 10px; }
 .search input { flex: 1; height: 38px; border: 0; background: none; outline: none; font: inherit; font-size: 15px; color: var(--ink); }
 .search input::placeholder { color: #999; }
+#status { margin-top: 24px; }
 #retry { margin-top: 14px; }
-#out { margin-top: 30px; }
-
-.group { margin-bottom: 44px; }
-.group h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: 26px; margin-bottom: 12px; }
-.group h2 small { font-size: 14px; color: var(--mute); }
-.group h2 a { font-size: 14px; }
-.group .more { margin-top: 14px; }
-.missing { display: flex; flex-wrap: wrap; gap: 6px; }
+#out { margin-top: 28px; }
 
 /* viewer: one drawing, full screen */
 #viewer {

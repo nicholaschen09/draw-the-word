@@ -1,20 +1,16 @@
-// The gallery: every drawing, grouped by word or newest first, plus the words nobody
-// has drawn yet. Search matches words. ?d=<id> opens one drawing.
+// The gallery: every drawing, newest first, each with its word and when it was drawn.
+// Search narrows it to a word. ?d=<id> opens one drawing.
 import { demo, watchDrawings } from "./api.js"
-import { WORDS } from "./words.js"
 import { createViewer } from "./viewer.js"
-import { $, ago, plural, tile } from "./ui.js"
+import { $, tile } from "./ui.js"
 
-const GROUP_PREVIEW = 12
 const params = new URLSearchParams(location.search)
 const state = {
   drawings: [],
   loaded: false,
-  view: ["words", "newest", "missing"].includes(params.get("view")) ? params.get("view") : "words",
   query: params.get("q") || "",
-  opened: new Set(), // words whose groups are shown in full
-  shown: [],         // the drawings on screen, in order, for the viewer's arrows
-  pending: params.get("d"),
+  shown: [],               // the drawings on screen, in order, for the viewer's arrows
+  pending: params.get("d"), // a drawing to open once the list arrives
 }
 
 const viewer = createViewer({ onClose: () => { render(); syncUrl() } })
@@ -23,15 +19,7 @@ const viewer = createViewer({ onClose: () => { render(); syncUrl() } })
 $("search").value = state.query
 $("search").addEventListener("input", e => { state.query = e.target.value; render(); syncUrl() })
 
-document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
-  state.view = b.dataset.view
-  render()
-  syncUrl()
-}))
-
 $("out").addEventListener("click", e => {
-  const more = e.target.closest("[data-more]")
-  if (more) { state.opened.add(more.dataset.more); return render() }
   const t = e.target.closest(".tile")
   if (t) viewer.open(state.shown, t.dataset.id)
 })
@@ -40,89 +28,26 @@ $("retry").addEventListener("click", () => location.reload())
 
 function syncUrl() {
   if (viewer.isOpen) return
-  const p = new URLSearchParams()
-  if (state.view !== "words") p.set("view", state.view)
-  if (state.query.trim()) p.set("q", state.query.trim())
-  history.replaceState(null, "", p.size ? `?${p}` : location.pathname)
+  const q = state.query.trim()
+  history.replaceState(null, "", q ? `?q=${encodeURIComponent(q)}` : location.pathname)
 }
 
-/* ---------- views ---------- */
-function countByWord(drawings) {
-  const counts = new Map(WORDS.map(w => [w, 0]))
-  for (const d of drawings) counts.set(d.word, (counts.get(d.word) || 0) + 1)
-  return counts
-}
-
-const matches = (d, q) => !q || d.word.includes(q)
-
-function renderWords(list) {
-  const groups = new Map()
-  for (const d of list) groups.set(d.word, [...(groups.get(d.word) || []), d])
-  const ordered = [...groups].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
-  state.shown = []
-  return ordered.map(([word, items]) => {
-    const visible = state.opened.has(word) || state.query ? items : items.slice(0, GROUP_PREVIEW)
-    state.shown.push(...visible)
-    const group = document.createElement("section")
-    group.className = "group"
-    group.innerHTML = `<h2><span></span><small>${plural(items.length, "drawing")}</small><a>Draw it</a></h2>`
-    group.querySelector("h2 span").textContent = word
-    group.querySelector("h2 a").href = `./?w=${encodeURIComponent(word)}`
-    const grid = document.createElement("div")
-    grid.className = "grid"
-    grid.append(...visible.map(d => tile(d, { title: ago(d.at), note: "" })))
-    group.append(grid)
-    if (visible.length < items.length) {
-      group.insertAdjacentHTML("beforeend", `<button type="button" class="btn more" data-more="">Show all ${items.length}</button>`)
-      group.querySelector(".more").dataset.more = word
-    }
-    return group
-  })
-}
-
-function renderNewest(list) {
-  state.shown = list
-  const grid = document.createElement("div")
-  grid.className = "grid"
-  grid.append(...list.map(d => tile(d)))
-  return [grid]
-}
-
-function renderMissing(q) {
-  const counts = countByWord(state.drawings)
-  const words = WORDS.filter(w => !counts.get(w) && (!q || w.includes(q)))
-  const box = document.createElement("div")
-  box.className = "missing"
-  for (const w of words) {
-    const a = document.createElement("a")
-    a.className = "btn"
-    a.href = `./?w=${encodeURIComponent(w)}`
-    a.textContent = w
-    box.append(a)
-  }
-  return { nodes: [box], count: words.length }
+/* ---------- what's on screen ---------- */
+// Only says something when there's nothing to show.
+function status(text) {
+  $("status").classList.remove("loading")
+  $("status").textContent = text
+  $("status").hidden = !text
 }
 
 function render() {
-  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view))
   if (!state.loaded) return
   const q = state.query.trim().toLowerCase()
-  let nodes, status
-
-  if (state.view === "missing") {
-    const r = renderMissing(q)
-    nodes = r.nodes
-    status = r.count ? `${plural(r.count, "word")} nobody has drawn yet. Be the first.` : "Every word has at least one drawing."
-  } else {
-    const list = state.drawings.filter(d => matches(d, q))
-    nodes = state.view === "words" ? renderWords(list) : renderNewest(list)
-    status = !state.drawings.length ? "No drawings yet. Draw the first one."
-      : !list.length ? `Nothing matches “${state.query.trim()}”`
-      : plural(list.length, "drawing")
-  }
-  $("status").classList.remove("loading")
-  $("status").textContent = status + (demo ? " · Demo mode: only drawings from this browser" : "")
-  $("out").replaceChildren(...nodes)
+  state.shown = q ? state.drawings.filter(d => d.word.includes(q)) : state.drawings
+  status(!state.drawings.length ? `No drawings yet.${demo ? " (Demo mode: only drawings from this browser.)" : ""}`
+    : !state.shown.length ? `Nothing matches “${state.query.trim()}”.`
+    : "")
+  $("out").replaceChildren(...state.shown.map(d => tile(d)))
 }
 
 /* ---------- data ---------- */
@@ -134,14 +59,11 @@ watchDrawings(list => {
   if (state.pending) {
     const id = state.pending
     state.pending = null
-    if (!viewer.open(state.drawings, id)) $("status").textContent = "That drawing isn't here anymore."
+    if (!viewer.open(state.drawings, id)) status("That drawing isn't here anymore.")
   }
 }, err => {
   console.error(err)
   if (state.loaded) return
-  $("status").classList.remove("loading")
-  $("status").textContent = "Couldn't load the drawings."
+  status("Couldn't load the drawings.")
   $("retry").hidden = false
 })
-
-render()

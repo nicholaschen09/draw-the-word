@@ -21,21 +21,14 @@
 <main class="gallery">
   <div class="gallery-head">
     <h1>Gallery</h1>
-    <p id="status" class="small loading" role="status">Loading…</p>
-  </div>
-  <div class="toolbar">
-    <div class="views" role="group" aria-label="Gallery views">
-      <button type="button" class="btn" data-view="words" aria-pressed="true">By word</button>
-      <button type="button" class="btn" data-view="newest" aria-pressed="false">Newest</button>
-      <button type="button" class="btn" data-view="missing" aria-pressed="false">Not drawn yet</button>
-    </div>
     <label class="search">
       <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
       <input type="search" id="search" placeholder="Search words" aria-label="Search drawings by word" autocomplete="off">
     </label>
   </div>
+  <p id="status" class="small loading" role="status">Loading…</p>
   <button type="button" class="btn" id="retry" hidden>Try again</button>
-  <div id="out"></div>
+  <div id="out" class="grid"></div>
 </main>
 
 <dialog id="viewer" aria-labelledby="vWord">
