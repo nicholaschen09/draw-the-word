@@ -1,5 +1,6 @@
 // Choosing what to draw: any word from the list, at random.
-import { WORDS, isWord, tidy } from "./words.js"
+import { WORDS, isWord } from "./words.js"
+import { tidy } from "./text.js"
 
 // A random word, never the one you just had (so skipping always changes it).
 export function chooseWord({ avoid = "" } = {}) {

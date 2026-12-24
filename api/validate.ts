@@ -1,5 +1,6 @@
 // Turns an untrusted request body into a drawing we are willing to store.
-import { isWord, tidy, tidyName } from "../js/words.js"
+import { isWord } from "../js/words.js"
+import { tidy, tidyName } from "../js/text.js"
 import { problem } from "../js/strokes.js"
 
 export type NewDrawing = { word: string; strokes: string; name: string }

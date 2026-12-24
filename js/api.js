@@ -2,7 +2,7 @@
 // store in this browser's localStorage. Both give drawings the same shape:
 // { id, word, s, name, at }.
 import { API_URL, POLL_MS } from "./config.js"
-import { tidy, tidyName } from "./words.js"
+import { tidy, tidyName } from "./text.js"
 
 export const demo = !API_URL
 const base = API_URL.replace(/\/+$/, "")

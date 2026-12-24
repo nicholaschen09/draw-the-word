@@ -1,7 +1,11 @@
 // The prompts, shared by the browser and the API (the API only accepts these).
-// Add, remove or reorder freely: drawings are stored by the word itself, so removing a
-// word just stops it being handed out (its old drawings stay in the gallery).
-export const WORDS = [
+// The hand-picked words come first; DRAWABLE_WORDS adds thousands more (see drawable-words.js).
+// Add or remove freely: drawings are stored by the word itself, so removing a word just
+// stops it being handed out (its old drawings stay in the gallery). After changing the
+// list, run `npm run deploy` too, or the live API will reject the new words.
+import { DRAWABLE_WORDS } from "./drawable-words.js"
+
+const PICKED = [
   // things
   "pencil", "umbrella", "bicycle", "teapot", "key", "lamp", "scissors", "ladder",
   "clock", "glasses", "backpack", "guitar", "candle", "chair", "envelope", "balloon",
@@ -20,11 +24,7 @@ export const WORDS = [
   "time", "music", "home", "luck", "silence", "friendship", "summer", "dream", "wind", "monday",
 ]
 
+export const WORDS = [...new Set([...PICKED, ...DRAWABLE_WORDS])]
+
 const known = new Set(WORDS)
 export const isWord = w => known.has(w)
-
-// Clean up a word from a URL or the database before showing it.
-export const tidy = w => String(w || "").toLowerCase().replace(/[^\p{L}\p{N} '-]/gu, "").trim().slice(0, 32)
-
-// Clean up a signature: no control characters, at most 24 characters.
-export const tidyName = n => String(n || "").replace(/[\p{C}<>]/gu, "").replace(/\s+/g, " ").trim().slice(0, 24)

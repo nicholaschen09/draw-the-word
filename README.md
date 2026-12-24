@@ -23,7 +23,9 @@ index.html, gallery.html, about.html   the pages
 css/base.css               shared look: font, buttons, header, tiles
 css/draw.css, gallery.css, about.css  one file per page
 
-js/words.js     the word list + cleanup helpers        (shared with the API)
+js/words.js     the word list                          (shared with the API)
+js/drawable-words.js  5,515 concrete words, from concreteness ratings (Brysbaert et al.)
+js/text.js      text cleanup helpers                   (shared with the API)
 js/strokes.js   drawing format + validation rules      (shared with the API)
 js/config.js    which API to talk to
 js/api.js       load/poll/save drawings (demo mode: localStorage)
