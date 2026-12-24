@@ -113,7 +113,7 @@ function render() {
     nodes = state.view === "words" ? renderWords(list) : renderNewest(list)
     status = !state.drawings.length ? "No drawings yet. Draw the first one."
       : !list.length ? `Nothing matches “${state.query.trim()}”`
-      : `${plural(list.length, "drawing")}${q ? "" : ` of ${plural(new Set(list.map(d => d.word)).size, "word")}`}`
+      : plural(list.length, "drawing")
   }
   $("status").classList.remove("loading")
   $("status").textContent = status + (demo ? " · Demo mode: only drawings from this browser" : "")
