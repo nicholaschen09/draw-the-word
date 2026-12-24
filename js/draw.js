@@ -73,5 +73,14 @@ function note(text, bad = false) {
   $("note").classList.toggle("bad", bad)
 }
 
+/* ---------- links back to this page ---------- */
+// "Draw the Word" and "Draw" point here. Following them would reload the page and
+// replace your word (and your drawing), so on this page they do nothing.
+// A modified click (new tab or window) still works as usual.
+document.querySelectorAll('a[href="./"]').forEach(a => a.addEventListener("click", e => {
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  e.preventDefault()
+}))
+
 /* ---------- start ---------- */
 setWord(wordFromUrl() || chooseWord())
