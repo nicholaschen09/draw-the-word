@@ -5,6 +5,7 @@
 .search { display: flex; align-items: center; gap: 8px; width: min(300px, 100%); border: 1px solid var(--ink); padding: 0 10px; }
 .search input { flex: 1; height: 38px; border: 0; background: none; outline: none; font: inherit; font-size: 15px; color: var(--ink); }
 .search input::placeholder { color: #999; }
+#stats { margin-top: 12px; }
 #status { margin-top: 24px; }
 #retry { margin-top: 14px; }
 #out { margin-top: 28px; }

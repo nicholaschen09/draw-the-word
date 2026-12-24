@@ -1,7 +1,7 @@
 // The gallery: every drawing, newest first, each with its word and when it was drawn.
 // Search narrows it to a word.
 import { demo, watchDrawings } from "./api.js"
-import { $, tile } from "./ui.js"
+import { $, plural, tile } from "./ui.js"
 
 const state = {
   drawings: [],
@@ -34,6 +34,8 @@ function render() {
   status(!state.drawings.length ? `No drawings yet.${demo ? " (Demo mode: only drawings from this browser.)" : ""}`
     : !shown.length ? `Nothing matches “${state.query.trim()}”.`
     : "")
+  $("stats").textContent = `So far: ${plural(state.drawings.length, "drawing")}.`
+  $("stats").hidden = !state.drawings.length
   $("out").replaceChildren(...shown.map(tile))
 }
 
