@@ -1,5 +1,4 @@
 /* The about page. */
-:root { --page: 600px; }
 .about { max-width: var(--page); margin: 0 auto; padding: 24px 20px 80px; }
 .about h1 { font-size: 40px; }
 .about h2 { font-size: 22px; margin-top: 36px; }

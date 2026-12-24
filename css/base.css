@@ -16,7 +16,7 @@
   --paper: #fff;
   --mute: #666;
   --line: #000;
-  --page: 1080px; /* content width; the header matches it. Each page can narrow it. */
+  --page: 600px; /* content width of every page; the header matches it */
   --font: "Community Sans", Arial, "Helvetica Neue", Helvetica, sans-serif;
   color-scheme: light;
 }
