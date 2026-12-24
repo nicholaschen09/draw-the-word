@@ -31,24 +31,6 @@
   <div id="out" class="grid"></div>
 </main>
 
-<dialog id="viewer" aria-labelledby="vWord">
-  <div class="panel">
-    <div class="bar"><button type="button" class="btn link" id="close">← Back</button><span id="position" class="small" aria-live="polite"></span></div>
-    <div class="stage">
-      <button type="button" class="btn" id="prev" aria-label="Previous drawing" aria-keyshortcuts="ArrowLeft">←</button>
-      <button type="button" id="play" aria-label="Replay drawing"><canvas></canvas></button>
-      <button type="button" class="btn" id="next" aria-label="Next drawing" aria-keyshortcuts="ArrowRight">→</button>
-    </div>
-    <h2 id="vWord"></h2>
-    <div id="byline" class="small"></div>
-    <div class="actions">
-      <a class="btn solid" id="drawIt" href="./">Draw this word</a>
-      <button type="button" class="btn" id="replay">Replay</button>
-      <button type="button" class="btn" id="copy">Copy link</button>
-    </div>
-    <span id="feedback" class="small" role="status"></span>
-  </div>
-</dialog>
 
 <script type="module" src="js/gallery.js"></script>
 </body>

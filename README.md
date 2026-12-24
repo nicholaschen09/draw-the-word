@@ -27,13 +27,12 @@ js/words.js     the word list + cleanup helpers        (shared with the API)
 js/strokes.js   drawing format + validation rules      (shared with the API)
 js/config.js    which API to talk to
 js/api.js       load/poll/save drawings (demo mode: localStorage)
-js/ink.js       canvas painting, replay, SVG thumbnails, the sketchpad
+js/ink.js       canvas painting, SVG thumbnails, the sketchpad
 js/pick.js      picks a random word
 js/ui.js        shared bits: tiles, dates, text helpers
 js/draw.js      the draw page
 js/about.js     the about page
 js/gallery.js   the gallery page
-js/viewer.js    the full-screen drawing viewer
 
 api/index.ts    Neon Function (Hono): GET/POST /drawings
 api/validate.ts checks untrusted input
@@ -54,6 +53,6 @@ neon.ts         Neon config (declares the function)
 
 The API is public and anonymous (like a guestbook). It only accepts words on the list
 and caps size, but anyone can post. To take a drawing down, in the Neon
-SQL editor: `update drawings set hidden = true where id = 123;` (the id is in the
-drawing's gallery link, `gallery.html?d=123`). If spam becomes a problem, put a
+SQL editor, find it (`select id, word, created_at from drawings order by id desc;`)
+and hide it: `update drawings set hidden = true where id = 123;`. If spam becomes a problem, put a
 rate limit in front of the API (see Neon's production-hardening docs).

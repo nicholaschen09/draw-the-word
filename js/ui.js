@@ -1,4 +1,4 @@
-// Small pieces the pages share: element lookup, words for numbers and dates, tiles.
+// Small pieces the pages share: element lookup, words for numbers and dates, gallery tiles.
 import { svg } from "./ink.js"
 
 export const $ = id => document.getElementById(id)
@@ -15,19 +15,12 @@ export function ago(at) {
   return "just now"
 }
 
-// Names are no longer asked for, but older drawings may still carry one.
-export const byline = d => d.name ? `${d.name} · ${ago(d.at)}` : ago(d.at)
-
-// One drawing on a card. `title` is the bold caption, `note` the small one on the right.
-export function tile(d, { title = d.word, note = ago(d.at), href, fresh = false } = {}) {
-  const el = document.createElement(href ? "a" : "button")
-  if (href) el.href = href
-  else el.type = "button"
-  el.className = "tile" + (fresh ? " fresh" : "")
-  el.dataset.id = d.id
-  el.setAttribute("aria-label", `${d.word}, ${byline(d)}`)
-  el.innerHTML = `${svg(d.s)}<div class="caption"><b></b><span></span></div>`
-  el.querySelector("b").textContent = title
-  el.querySelector("span").textContent = note
+// One drawing in the gallery: the picture, then its word and when it was drawn.
+export function tile(d) {
+  const el = document.createElement("figure")
+  el.className = "tile"
+  el.innerHTML = `${svg(d.s)}<figcaption><span class="word"></span><span class="when"></span></figcaption>`
+  el.querySelector(".word").textContent = d.word
+  el.querySelector(".when").textContent = ago(d.at)
   return el
 }

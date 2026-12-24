@@ -1,9 +1,9 @@
-// Drawing on screen: painting strokes, replaying them, small SVG pictures, and the sketchpad.
-import { SIZE, decode, points } from "./strokes.js"
+// Drawing on screen: painting strokes, small SVG pictures, and the sketchpad.
+import { SIZE, decode } from "./strokes.js"
 
 export const INK = "#000"
 
-// Paint strokes onto a canvas. `upto` limits how many points are drawn (for replay).
+// Paint strokes onto a canvas. `upto` limits how many points are drawn.
 export function paint(canvas, strokes, { weight = 13, upto = Infinity } = {}) {
   const ctx = canvas.getContext("2d")
   const k = canvas.width / SIZE
@@ -24,23 +24,6 @@ export function paint(canvas, strokes, { weight = 13, upto = Infinity } = {}) {
   }
 }
 
-// Replay a drawing point by point. Returns a function that stops it.
-export function replay(canvas, strokes, ms = 2600) {
-  const total = points(strokes)
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !total) {
-    paint(canvas, strokes)
-    return () => {}
-  }
-  const t0 = performance.now()
-  let raf
-  const step = now => {
-    const f = Math.min(1, (now - t0) / Math.min(ms, 400 + total * 6))
-    paint(canvas, strokes, { upto: Math.ceil(f * total) })
-    if (f < 1) raf = requestAnimationFrame(step)
-  }
-  raf = requestAnimationFrame(step)
-  return () => cancelAnimationFrame(raf)
-}
 
 // A small, crisp picture of a drawing for grids.
 export function svg(text, weight = 22) {

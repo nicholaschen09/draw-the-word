@@ -66,18 +66,12 @@ a { color: inherit; text-underline-offset: .2em; }
 .masthead nav [aria-current="page"] { text-decoration: underline; }
 @media (hover: hover) { .masthead nav :hover { text-decoration: underline; } }
 
-/* tiles: a drawing with a caption under it */
+/* tiles: a drawing with a caption under it (just to look at, not a button) */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
-.tile {
-  display: block; padding: 0; border: 0; background: none; color: var(--ink);
-  font: inherit; text-align: left; text-decoration: none; cursor: pointer;
-}
+.tile { margin: 0; }
 .tile svg { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--ink); padding: 8px; }
-.tile .caption { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 14px; }
-.tile b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tile span { color: var(--mute); white-space: nowrap; }
-.tile span:empty { display: none; }
-@media (hover: hover) { .tile:hover svg { opacity: .6; } }
-.tile.fresh b { text-decoration: underline; }
+.tile figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 12px; }
+.tile .word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile .when { color: var(--mute); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 0s !important; } }
