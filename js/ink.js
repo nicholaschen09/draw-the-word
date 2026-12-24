@@ -2,9 +2,13 @@
 import { SIZE, decode } from "./strokes.js"
 
 export const INK = "#000"
+// Line widths, in units of the 1000×1000 sheet. Thumbnails are drawn a bit heavier
+// because they are shown small.
+const PEN = 9
+const THUMB = 16
 
 // Paint strokes onto a canvas. `upto` limits how many points are drawn.
-export function paint(canvas, strokes, { weight = 13, upto = Infinity } = {}) {
+export function paint(canvas, strokes, { weight = PEN, upto = Infinity } = {}) {
   const ctx = canvas.getContext("2d")
   const k = canvas.width / SIZE
   ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -24,9 +28,8 @@ export function paint(canvas, strokes, { weight = 13, upto = Infinity } = {}) {
   }
 }
 
-
 // A small, crisp picture of a drawing for grids.
-export function svg(text, weight = 22) {
+export function svg(text, weight = THUMB) {
   const d = decode(text).map(s => {
     let p = `M${s[0]} ${s[1]}`
     if (s.length === 2) p += "l.1 0"
