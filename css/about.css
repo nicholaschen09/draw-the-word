@@ -1,0 +1,8 @@
+/* The about page. */
+.about { max-width: 600px; margin: 0 auto; padding: 24px 20px 80px; }
+.about h1 { font-size: 40px; }
+.about h2 { font-size: 22px; margin-top: 36px; }
+.about p { margin-top: 12px; }
+.about ol { margin: 12px 0 0; padding-left: 1.3em; }
+.about .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.about .credit { margin-top: 44px; }

@@ -4,7 +4,7 @@ import { demo, watchDrawings } from "./api.js"
 import { WORDS } from "./words.js"
 import { countByWord } from "./pick.js"
 import { createViewer } from "./viewer.js"
-import { $, ago, mountAbout, plural, tile } from "./ui.js"
+import { $, ago, plural, tile } from "./ui.js"
 
 const GROUP_PREVIEW = 12
 const params = new URLSearchParams(location.search)
@@ -140,7 +140,3 @@ watchDrawings(list => {
 })
 
 render()
-mountAbout({
-  demo,
-  stats: () => state.loaded && { drawings: state.drawings.length, words: new Set(state.drawings.map(d => d.word)).size },
-})

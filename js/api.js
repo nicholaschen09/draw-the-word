@@ -84,7 +84,7 @@ export function watchDrawings(onData, onError = console.error) {
   const onStorage = e => { if (e.key === KEY) watcher.add(readDemo()) }
   if (demo) addEventListener("storage", onStorage)
   watchers.add(watcher)
-  load()
+  queueMicrotask(load) // always after this returns, so callers can hold the stop function
 
   return () => {
     stopped = true

@@ -80,24 +80,4 @@ a { color: inherit; text-underline-offset: .2em; }
 @media (hover: hover) { .tile:hover svg { opacity: .6; } }
 .tile.fresh b { text-decoration: underline; }
 
-/* about box */
-dialog#info {
-  width: min(560px, calc(100vw - 24px)); max-height: calc(100svh - 24px);
-  margin: auto; padding: 28px;
-  border: 1px solid var(--ink); border-radius: 0;
-  background: var(--paper); color: var(--ink);
-}
-#info::backdrop { background: rgba(255, 255, 255, .85); }
-#info form { position: absolute; top: 8px; right: 8px; }
-#info .close { width: 36px; min-height: 36px; padding: 0; border: 0; }
-#info h1 { font-size: 30px; }
-#info p { margin-top: 12px; }
-#info ol { margin: 12px 0 0; padding-left: 1.3em; }
-#info .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-#info details { margin-top: 16px; font-size: 15px; }
-#info details + details { margin-top: 6px; }
-#info summary { cursor: pointer; }
-#info details p { margin-top: 4px; color: var(--mute); }
-#info .small { margin-top: 20px; }
-
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 0s !important; } }

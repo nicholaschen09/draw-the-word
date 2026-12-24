@@ -3,7 +3,7 @@ import { addDrawing, demo, watchDrawings } from "./api.js"
 import { sketchpad } from "./ink.js"
 import { encode, problem } from "./strokes.js"
 import { chooseWord, countByWord, rememberMine, wordFromUrl } from "./pick.js"
-import { $, ago, mountAbout, plural, sentence, tile } from "./ui.js"
+import { $, ago, plural, sentence, tile } from "./ui.js"
 
 const state = { word: "", drawings: [], counts: new Map(), loaded: false, sent: null }
 
@@ -111,11 +111,3 @@ function onError(err) {
 }
 
 watchDrawings(onData, onError)
-
-/* ---------- about ---------- */
-const about = mountAbout({
-  demo,
-  stats: () => state.loaded && { drawings: state.drawings.length, words: [...state.counts.values()].filter(Boolean).length },
-  onStart: () => $("pad").focus(),
-})
-if (about.firstVisit) about.open()
