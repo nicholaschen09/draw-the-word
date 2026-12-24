@@ -1,11 +1,11 @@
-// The draw page: get a word, draw it, sign it, send it, then see how others drew it.
+// The draw page: get a word, draw it, send it.
 import { addDrawing, demo, watchDrawings } from "./api.js"
 import { sketchpad } from "./ink.js"
 import { encode, problem } from "./strokes.js"
 import { chooseWord, countByWord, rememberMine, wordFromUrl } from "./pick.js"
-import { $, ago, plural, sentence, tile } from "./ui.js"
+import { $, sentence } from "./ui.js"
 
-const state = { word: "", drawings: [], counts: new Map(), loaded: false, sent: null }
+const state = { word: "", counts: new Map(), sent: null }
 
 /* ---------- the sketchpad ---------- */
 const pad = sketchpad($("pad"), () => {
@@ -31,7 +31,7 @@ function setWord(word) {
   $("word").textContent = word
   $("paper").classList.remove("done")
   $("tools").hidden = $("sign").hidden = false
-  $("after").hidden = $("others").hidden = true
+  $("after").hidden = true
   $("stamp").textContent = ""
   $("skip").disabled = false
   $("seeWord").href = `gallery.html?q=${encodeURIComponent(word)}`
@@ -66,7 +66,6 @@ $("sign").addEventListener("submit", async e => {
   $("after").hidden = false
   $("stamp").textContent = "Saved"
   note(demo ? "Saved in this browser (demo mode)." : "Thank you! It's in the gallery now.")
-  renderOthers()
   $("again").focus()
 })
 
@@ -76,31 +75,10 @@ function note(text, bad = false) {
   $("note").classList.toggle("bad", bad)
 }
 
-
-// After you send yours: everyone's drawings of the same word, yours first.
-function renderOthers() {
-  if (!state.sent) return
-  const mine = state.sent.id
-  const same = state.drawings.filter(d => d.word === state.word)
-  const list = [same.find(d => d.id === mine) || state.sent, ...same.filter(d => d.id !== mine)]
-  $("othersTitle").textContent = `Everyone's “${state.word}”`
-  $("othersNote").textContent = list.length > 1 ? plural(list.length, "drawing") : "You're the first. More will show up here."
-  $("othersGrid").replaceChildren(...list.slice(0, 60).map(d => tile(d, {
-    title: d.id === mine ? "Yours" : ago(d.at),
-    note: "",
-    href: `gallery.html?d=${encodeURIComponent(d.id)}`,
-    fresh: d.id === mine,
-  })))
-  $("others").hidden = false
-}
-
 /* ---------- data ---------- */
 function onData(list) {
-  state.drawings = list
   state.counts = countByWord(list)
-  state.loaded = true
   if (!state.word) setWord(wordFromUrl() || chooseWord(state.counts))
-  renderOthers()
 }
 
 function onError(err) {

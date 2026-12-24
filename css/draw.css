@@ -20,7 +20,3 @@
 .note.bad { color: var(--ink); }
 .after { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
-/* after sending: everyone's drawings of the same word */
-.others { max-width: 1080px; margin: 0 auto; padding: 20px 20px 80px; }
-.others header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.others h2 { font-size: 26px; }
