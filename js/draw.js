@@ -34,7 +34,6 @@ function setWord(word) {
   $("after").hidden = true
   $("stamp").textContent = ""
   $("skip").disabled = false
-  $("seeWord").href = `gallery.html?q=${encodeURIComponent(word)}`
   document.title = `${sentence(word)} · Draw the Word`
   note("")
 }
