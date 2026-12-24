@@ -1,11 +1,11 @@
 // The draw page: get a word, draw it, send it.
-import { addDrawing, demo, watchDrawings } from "./api.js"
+import { addDrawing, demo } from "./api.js"
 import { sketchpad } from "./ink.js"
 import { encode, problem } from "./strokes.js"
-import { chooseWord, countByWord, rememberMine, wordFromUrl } from "./pick.js"
+import { chooseWord, wordFromUrl } from "./pick.js"
 import { $, sentence } from "./ui.js"
 
-const state = { word: "", counts: new Map(), sent: null }
+const state = { word: "", sent: null }
 
 /* ---------- the sketchpad ---------- */
 const pad = sketchpad($("pad"), () => {
@@ -35,12 +35,11 @@ function setWord(word) {
   $("stamp").textContent = ""
   $("skip").disabled = false
   $("seeWord").href = `gallery.html?q=${encodeURIComponent(word)}`
-  $("studio").classList.remove("starting")
   document.title = `${sentence(word)} · Draw the Word`
   note("")
 }
 
-const nextWord = () => setWord(chooseWord(state.counts, { avoid: state.word }))
+const nextWord = () => setWord(chooseWord({ avoid: state.word }))
 $("skip").addEventListener("click", nextWord)
 $("again").addEventListener("click", () => { nextWord(); $("word").focus() })
 
@@ -60,7 +59,6 @@ $("sign").addEventListener("submit", async e => {
     $("stamp").textContent = ""
     return note(`Couldn't save it: ${err.message}. Try again?`, true)
   }
-  rememberMine(state.word)
   $("paper").classList.add("done")
   $("tools").hidden = $("sign").hidden = true
   $("after").hidden = false
@@ -75,17 +73,5 @@ function note(text, bad = false) {
   $("note").classList.toggle("bad", bad)
 }
 
-/* ---------- data ---------- */
-function onData(list) {
-  state.counts = countByWord(list)
-  if (!state.word) setWord(wordFromUrl() || chooseWord(state.counts))
-}
-
-function onError(err) {
-  console.error(err)
-  if (state.word) return
-  setWord(wordFromUrl() || chooseWord(state.counts))
-  note("Can't reach the gallery right now, but you can still draw.", true)
-}
-
-watchDrawings(onData, onError)
+/* ---------- start ---------- */
+setWord(wordFromUrl() || chooseWord())

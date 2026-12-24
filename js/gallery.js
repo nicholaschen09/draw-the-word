@@ -2,7 +2,6 @@
 // has drawn yet. Search matches words. ?d=<id> opens one drawing.
 import { demo, watchDrawings } from "./api.js"
 import { WORDS } from "./words.js"
-import { countByWord } from "./pick.js"
 import { createViewer } from "./viewer.js"
 import { $, ago, plural, tile } from "./ui.js"
 
@@ -48,6 +47,12 @@ function syncUrl() {
 }
 
 /* ---------- views ---------- */
+function countByWord(drawings) {
+  const counts = new Map(WORDS.map(w => [w, 0]))
+  for (const d of drawings) counts.set(d.word, (counts.get(d.word) || 0) + 1)
+  return counts
+}
+
 const matches = (d, q) => !q || d.word.includes(q)
 
 function renderWords(list) {

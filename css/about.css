@@ -5,4 +5,7 @@
 .about p { margin-top: 12px; }
 .about ol { margin: 12px 0 0; padding-left: 1.3em; }
 .about .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.about .faq { margin: 12px 0 0; }
+.about .faq dt { margin-top: 20px; }
+.about .faq dd { margin: 4px 0 0; color: var(--mute); }
 .about .credit { margin-top: 44px; }
