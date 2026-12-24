@@ -70,7 +70,7 @@ a { color: inherit; text-underline-offset: .2em; }
 /* tiles: a drawing with a caption under it (just to look at, not a button) */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
 .tile { margin: 0; }
-.tile svg { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--ink); padding: 8px; }
+.tile svg { display: block; width: 100%; aspect-ratio: 1; }
 .tile figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 12px; }
 .tile .word { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile .when { color: var(--mute); white-space: nowrap; }
